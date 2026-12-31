@@ -1,4 +1,5 @@
-// Plugin and window checks (Linux, needs a display such as Xvfb). Exit code 0 = pass. Pass a folder to save pictures of the window.
+// Plugin and window checks (Linux, needs a display such as Xvfb). Exit code 0 = pass. Pass a folder to save pictures of the window,
+// and a raw track to play for the main one.
 #include <map>
 #include <sstream>
 #include <juce_audio_utils/juce_audio_utils.h>
@@ -31,7 +32,10 @@ int main (int argc, char** argv)
     const juce::File out = argc > 1 ? juce::File (juce::String (argv[1])) : juce::File();
     TransfusionProcessor p; p.setPlayConfigDetails (2, 2, 48000, 256); p.prepareToPlay (48000, 256);
     { TransfusionEditor e (p); e.setVisible (true); e.addToDesktop (0); wait (200); auto& P = e.panel; e.setSize (1240, 920);
-      play (p); wait (100); if (out.isDirectory()) shot (e, out.getChildFile ("window.png"));
+      if (argc > 2) // a 48 kHz mono float track: a truer picture of the analyzers than the test notes
+      { juce::MemoryBlock d; juce::File (juce::String (argv[2])).loadFileAsData (d); const auto* f = static_cast<const float*> (d.getData()); const int n = (int) (d.getSize() / 4); juce::MidiBuffer m; for (int i = 0; i + 256 <= n; i += 256) { juce::AudioBuffer<float> x (2, 256); for (int c = 0; c < 2; ++c) x.copyFrom (c, 0, f + i, 256); p.processBlock (x, m); if (i % 1536 == 0) { P.tick(); wait (1); } } }
+      else play (p);
+      wait (60); if (out.isDirectory()) shot (e, out.getChildFile ("window.png"), argc > 2 ? 1.6f : 1.0f);
       for (int k = 0; k < 8; ++k) { juce::Desktop::setMousePosition ({ 560, 120 }); wait (50); click (P.presetBox); wait (250); check (menuOpen(), "preset menu opens, try " + juce::String (k + 1)); if (k == 1 && out.isDirectory()) for (int i = 0; i < juce::Desktop::getInstance().getNumComponents(); ++i) if (auto* c = juce::Desktop::getInstance().getComponent (i); c->getName() == "menu") shot (*c, out.getChildFile ("menu.png")); for (int i = 0; i < juce::Desktop::getInstance().getNumComponents(); ++i) if (auto* c = juce::Desktop::getInstance().getComponent (i); c->getName() == "menu") c->exitModalState (k + 1); wait (200); }
       check (p.getCurrentPresetName() == "Nylon Style", "menu picks load the preset: " + p.getCurrentPresetName());
       set (p, "pickup", 2); set (p, "outDb", -3); int bad = 0;
