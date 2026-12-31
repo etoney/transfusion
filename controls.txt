@@ -1,0 +1,92 @@
+===============================================================================
+  TRANSFUSION  //  CONTROLS QUICK REFERENCE
+  Castle Danger Music Company  //  Acoustic Pickup Enhancer
+===============================================================================
+
+Transfusion is an insert effect for an acoustic guitar that was recorded through
+its pickup. Put it first on the track, before EQ, compression and reverb. It adds
+the wood, air and room that a pickup misses.
+
+Quick start
+  1. Under PICKUP, choose what your guitar has.
+  2. Pick a preset, or pick a guitar from the list while the track plays.
+  3. Turn up QUACK if the attack still sounds hard and plasticky.
+  4. Press HEAR RAW now and then to compare.
+
+Tip: hover over anything for a one-line reminder. Double-click a knob to reset it,
+or double-click the value under a knob to type a number.
+
+Latency: none. You can play through it live.
+
+-------------------------------------------------------------------------------
+TOP ROW
+-------------------------------------------------------------------------------
+  Preset menu   Changes the whole sound. Your PICKUP and OUTPUT settings stay put.
+  < >           The previous or next preset.
+  SAVE          Saves these settings as your own preset.
+  OPEN          Opens a preset file, such as one somebody shared with you.
+  HEAR RAW      Plays the untreated pickup. Press again to go back.
+
+-------------------------------------------------------------------------------
+GUITAR
+-------------------------------------------------------------------------------
+Twelve guitar bodies. They are modeled (calculated), not recorded.
+
+  Balanced      Dreadnought (spruce), Orchestra
+  Bright        Jumbo, Grand auditorium, Jumbo (twelve-string)
+  Warm          Slope shoulder, Twelve-fret
+  Woody         Dreadnought (mahogany), Parlor, Resonator
+  Dark          All mahogany, Classical
+
+  Filters       Dim the guitars that don't fit. The arrows under the picture
+                then step through the ones that do.
+  Star          Keeps a guitar as a favorite, in every song.
+  Load your own IR
+                Uses an impulse response file (WAV, AIFF or FLAC) in place of the
+                modeled guitars. It is saved inside your song and your presets.
+                SIZE and RING don't apply to it. A stereo file uses its left side.
+
+  The twelve-string shapes the tone only. It can't add the extra strings.
+
+-------------------------------------------------------------------------------
+BEFORE AND AFTER
+-------------------------------------------------------------------------------
+Your pickup on the left, the result on the right with the original as a dashed
+line. Both use the same scale.
+
+-------------------------------------------------------------------------------
+PICKUP
+-------------------------------------------------------------------------------
+  Saddle        A piezo strip under the bridge saddle (the most common kind).
+  Soundboard    A sensor stuck to the soundboard or bridge plate.
+  Magnetic      A magnetic pickup clamped in the soundhole.
+  QUACK         Calms the hard, quacky piezo snap. It works harder when you play
+                harder.
+  PICK          Softens the click at the front of each note.
+
+-------------------------------------------------------------------------------
+SHAPE THE SOUND
+-------------------------------------------------------------------------------
+  BODY  AMOUNT    How much of the guitar's body you hear.
+        SIZE      Bigger and deeper (+) or smaller and tighter (-).
+        RING      How long the wood keeps ringing.
+  MIC   POSITION  Low: over the soundhole, deeper and boomier.
+                  High: up by the neck, leaner and clearer.
+        AIR       More or less sparkle at the very top.
+  ROOM  MIX       How much room you hear.
+        WIDTH     Spreads the guitar across the speakers. Folds to mono cleanly.
+
+-------------------------------------------------------------------------------
+OUTPUT
+-------------------------------------------------------------------------------
+  Knob          Output level, -24 to +12 dB.
+  Level match   Keeps the sound as loud as your raw track, so louder never wins.
+                It fine-tunes itself as you play and is saved with the song.
+
+-------------------------------------------------------------------------------
+PRESET FILES
+-------------------------------------------------------------------------------
+  macOS:    ~/Library/Application Support/Castle Danger/Transfusion/Presets/
+  Windows:  %APPDATA%\Castle Danger\Transfusion\Presets\
+
+Questions: danger@castledangermusic.com
